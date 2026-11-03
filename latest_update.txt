@@ -1,8 +1,8 @@
-The Null Ledger — September 2026 result
+The Null Ledger — October 2026 result
 
-Model 1 (S&P ranker): +5.41% vs S&P -0.33% — excess +5.73%.
-Biggest driver: INTC +1.4pp (26% of the month's gross return).
-Model 2 (SMALL/clone, forward): +7.04% vs its band -6.09% — excess +13.12%.
-Record: 3 of 12 rows before judgment. Registered expectation for both models: no edge after costs. Paper only; not advice.
+Model 1 (S&P ranker): -8.44% vs S&P -0.91% — excess -7.54%.
+Biggest driver: CRL +0.7pp.
+Model 2 (SMALL/clone, forward): -6.55% vs its band +1.48% — excess -8.04%.
+Record: 4 of 12 rows before judgment. Registered expectation for both models: no edge after costs. Paper only; not advice.
 
 Full record, methodology, and provenance: https://evandras.github.io/null-ledger/

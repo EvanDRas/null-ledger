@@ -1,34 +1,34 @@
 
-BUY LIST -- 2026-09 signals, $100,000 account, prices as of 2026-10-01
+BUY LIST -- 2026-09 signals, $100,000 account, prices as of 2026-10-30
 ==============================================================
 Ticker Sector                   Weight   Dollars  Shares  Note
 --------------------------------------------------------------
-MU     Information Technology    4.5%     4,475       4  
-STX    Information Technology    4.4%     4,402       4  
-SNDK   Information Technology    4.4%     4,402       2  
-INTC   Information Technology    4.4%     4,386      36  
-DDOG   Unknown                   4.4%     4,370      15  
-AMD    Information Technology    4.2%     4,225       6  
-MRNA   Health Care               4.2%     4,168      22  
-HUM    Health Care               4.1%     4,128      10  
-CNC    Health Care               4.0%     3,975      65  
-DELL   Information Technology    3.9%     3,870       7  
-KEYS   Information Technology    3.8%     3,846      10  
-LITE   Unknown                   3.8%     3,846       3  
-HOOD   Unknown                   3.7%     3,668      33  
-PSX    Energy                    3.6%     3,628      13  
+MU     Information Technology    4.5%     4,475       5  
+STX    Information Technology    4.4%     4,402       6  
+SNDK   Information Technology    4.4%     4,402       3  
+INTC   Information Technology    4.4%     4,386      66  
+DDOG   Unknown                   4.4%     4,370      18  
+AMD    Information Technology    4.2%     4,225       8  
+MRNA   Health Care               4.2%     4,168      18  
+HUM    Health Care               4.1%     4,128       9  
+CNC    Health Care               4.0%     3,975      58  
+DELL   Information Technology    3.9%     3,870       9  
+KEYS   Information Technology    3.8%     3,846      12  
+LITE   Unknown                   3.8%     3,846       4  
+HOOD   Unknown                   3.7%     3,668      43  
+PSX    Energy                    3.6%     3,628      12  
 MPC    Energy                    3.6%     3,628       8  
 VLO    Energy                    3.6%     3,580       8  
-COHR   Unknown                   3.6%     3,572      11  
+COHR   Unknown                   3.6%     3,572      16  
 FIX    Industrials               3.5%     3,539       2  
-VEEV   Unknown                   3.5%     3,523      12  
-DAL    Industrials               3.5%     3,491      41  
-CRL    Health Care               3.4%     3,394      11  
-FCX    Materials                 3.4%     3,362      48  
-VTRS   Unknown                   3.4%     3,362     192  
+VEEV   Unknown                   3.5%     3,523      11  
+DAL    Industrials               3.5%     3,491      43  
+CRL    Health Care               3.4%     3,394       9  
+FCX    Materials                 3.4%     3,362      53  
+VTRS   Unknown                   3.4%     3,362     176  
 PANW   Information Technology    3.3%     3,290       8  
-HPE    Information Technology    3.1%     3,056      47  
-NUE    Materials                 2.5%     2,548      10  
+HPE    Information Technology    3.1%     3,056      55  
+NUE    Materials                 2.5%     2,548       9  
 TRGP   Energy                    1.9%     1,919       6  
 FOXA   Communication Services    0.3%       258       4  SKIP (tiny)
 FOX    Communication Services    0.1%        89       1  SKIP (tiny)
