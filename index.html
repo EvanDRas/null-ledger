@@ -324,6 +324,30 @@ wrote site/data.json  sha256=b78b30c09d09236d</pre>
   <p>A running log of what's happened here, newest first. I keep the
   embarrassing ones because they're the point.</p>
   <ul class="notes">
+    <li><b>Nov 24</b> My October rebalance never happened, and some of the
+    numbers on this site were wrong. Two separate bugs. First: the monthly job
+    fires on the 1st, November 1st was a Sunday, and the model can't pick a
+    month's portfolio until a trading day of the next month exists, so it
+    quietly did nothing. I only noticed three weeks later, when the account's
+    trade list stopped at September. Second, found while fixing that: when
+    Corteva split in two (Yahoo books it as a 6.665-for-1 split) and three other
+    stocks split, my price updater mixed old and new price scales in the same
+    series. That printed July as +32% instead of +4% and booked a fake $27,000
+    gain in the paper account. Both sat on this page from Nov 3: the cumulative
+    record read +42% and the true figure through October is +12%. Fixed. The
+    updater now rebuilds every stock's whole history on one consistent basis
+    each run and refuses to write anything if the download looks wrong; the
+    jobs run every day and decide from facts (is last month locked? has a new
+    trading day started?) instead of the calendar; and this page now warns by
+    itself when an update is overdue. October's portfolio was locked late, on
+    Nov 24. I re-ran the model on data cut off at Nov 2, the first trading day
+    of the month, and it picked the identical 30 stocks with identical weights,
+    so nothing after October leaked into the choice. (The 30th and 31st picks
+    are nearly tied, so tiny revisions in Yahoo's prices between two downloads
+    can swap one name. I watched that happen once today.) One more thing to
+    own: recomputing September on the cleaned data picks 4 different stocks out
+    of 30 than the portfolio I locked on Oct 1, which was built from the damaged
+    cache. The locked version stands as recorded.</li>
     <li><b>Sep 28</b> Rewrote most of this page in my own voice and pulled
     out the startup-looking styling.</li>
     <li><b>Sep 27</b> Ran an adversarial audit on my own site. It caught me
@@ -636,11 +660,22 @@ wrote site/data.json  sha256=b78b30c09d09236d</pre>
            all positions are new buys.</div>`
         : `<div class="chips"><b>Bought:</b> ${chips(p.buys)}<br>
            <b>Sold:</b> ${chips(p.sells)}</div>`;
+      // Self-triggering staleness alarm, computed from the VISITOR's clock so it
+      // still fires if the machine that updates this page has stopped.
+      const now = new Date();
+      const pm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const expected = pm.getFullYear() + "-" + String(pm.getMonth() + 1).padStart(2, "0");
+      const overdue = now.getDate() > 5 && p.formation < expected;
+      const overdueNote = overdue ? `<p class="fineprint"><b>Overdue:</b> the
+        ${expected} formation has not been locked yet, so this card is out of
+        date. The monthly update is running late.</p>` : "";
       el.innerHTML = `<h3>${title}</h3>
         <p class="fineprint">Formation ${p.formation} ·
         ${live.length} positions${p.late_lock ?
-        " · <b>flag:</b> this formation was locked late (runner came online " +
-        "mid-month) — disclosed, deterministic from frozen rules" : ""}</p>
+        " · <b>flag:</b> locked late" + (p.locked ? " (" + p.locked + ")" : "") +
+        ", more than five days after month-end. The picks use only data " +
+        "through month-end (checked); see the site notes for what happened." : ""}</p>
+        ${overdueNote}
         <div class="postable"><table><thead><tr><th>ticker</th><th>sector</th>
         <th>weight</th></tr></thead><tbody>${rows}</tbody></table></div>
         ${zeroNote}${trade}${extraNote || ""}`;
