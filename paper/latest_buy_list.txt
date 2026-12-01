@@ -1,37 +1,37 @@
 
-BUY LIST -- 2026-10 signals, $100,000 account, prices as of 2026-11-24
+BUY LIST -- 2026-11 signals, $100,000 account, prices as of 2026-12-01
 ==============================================================
 Ticker Sector                   Weight   Dollars  Shares  Note
 --------------------------------------------------------------
-HPE    Information Technology    5.3%     5,276     131  
-PANW   Information Technology    5.3%     5,276      14  
-MPC    Energy                    5.3%     5,268      14  
-NTAP   Information Technology    5.2%     5,226      32  
-MU     Information Technology    5.2%     5,197       8  
-VLO    Energy                    5.2%     5,183      15  
-MRNA   Health Care               5.1%     5,104      22  
-DDOG   Unknown                   5.1%     5,097      30  
-AMD    Information Technology    5.0%     4,975      12  
-HUM    Health Care               4.8%     4,782      11  
-DLTR   Consumer Staples          4.7%     4,654      30  
-PSX    Energy                    4.6%     4,554      19  
-CNC    Health Care               4.4%     4,403      68  
-NUE    Materials                 3.9%     3,910      15  
-STLD   Materials                 3.7%     3,689      17  
-VEEV   Unknown                   3.7%     3,681      13  
-EXPE   Consumer Discretionary    3.6%     3,581      14  
-HOOD   Unknown                   3.2%     3,188      48  
-AMAT   Information Technology    3.1%     3,117       9  
-DAL    Industrials               2.4%     2,359      27  
-TRGP   Energy                    2.2%     2,159       7  
-WDC    Information Technology    2.0%     2,009       7  
-FCX    Materials                 1.9%     1,880      39  
-COHR   Unknown                   1.5%     1,465       7  
-STX    Information Technology    1.0%     1,015       2  
-SLB    Energy                    0.9%       908      19  
-INTC   Information Technology    0.9%       894      16  
-FOXA   Communication Services    0.7%       743      11  
-FOX    Communication Services    0.4%       407       6  SKIP (tiny)
-FIX    Industrials               0.0%         0       0  SKIP (tiny)
+MRNA   Health Care               4.6%     4,634      19  
+RVTY   Health Care               4.4%     4,425      29  
+MPC    Energy                    4.4%     4,396      11  
+BAX    Health Care               4.4%     4,390     170  
+PANW   Information Technology    4.4%     4,379      11  
+CRL    Health Care               4.2%     4,222      12  
+GPN    Financials                4.2%     4,181      44  
+TGT    Consumer Staples          4.1%     4,146      24  
+HUM    Health Care               4.1%     4,146      10  
+APA    Energy                    4.0%     4,036      84  
+ZBH    Health Care               4.0%     4,024      38  
+ABNB   Consumer Discretionary    4.0%     4,019      21  
+ACN    Information Technology    4.0%     3,978      17  
+VLO    Energy                    4.0%     3,972      11  
+EL     Consumer Staples          4.0%     3,961      34  
+PTC    Unknown                   3.9%     3,943      20  
+JKHY   Financials                3.9%     3,937      22  
+DLTR   Consumer Staples          3.8%     3,815      26  
+PSX    Energy                    3.7%     3,659      14  
+FDS    Financials                3.5%     3,519      10  
+CNC    Health Care               3.1%     3,130      49  
+EXPE   Consumer Discretionary    2.9%     2,904      11  
+NTAP   Information Technology    2.4%     2,404      13  
+DAL    Industrials               2.2%     2,195      26  
+COHR   Unknown                   1.9%     1,905       7  
+FIX    Industrials               1.8%     1,777       1  
+WDC    Information Technology    1.8%     1,771       5  
+AMAT   Information Technology    1.5%     1,521       4  
+FCX    Materials                 0.6%       610      11  
+HOOD   Unknown                   0.0%         0       0  SKIP (tiny)
 --------------------------------------------------------------
-28 real positions, $99,593 deployed (2 tiny positions to skip)
+29 real positions, $99,999 deployed (1 tiny positions to skip)

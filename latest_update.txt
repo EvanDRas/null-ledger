@@ -1,8 +1,8 @@
-The Null Ledger — October 2026 result
+The Null Ledger — November 2026 result
 
-Model 1 (S&P ranker): -8.43% vs S&P -0.91% — excess -7.52%.
-Biggest driver: CRL +0.7pp.
-Model 2 (SMALL/clone, forward): -6.55% vs its band +1.48% — excess -8.04%.
-Record: 4 of 12 rows before judgment. Registered expectation for both models: no edge after costs. Paper only; not advice.
+Model 1 (S&P ranker): -9.41% vs S&P -3.02% — excess -6.40%.
+Biggest driver: PANW +0.5pp.
+Model 2 (SMALL/clone, forward): -6.61% vs its band -1.28% — excess -5.33%.
+Record: 5 of 12 rows before judgment. Registered expectation for both models: no edge after costs. Paper only; not advice.
 
 Full record, methodology, and provenance: https://evandras.github.io/null-ledger/

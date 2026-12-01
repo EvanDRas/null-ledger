@@ -1,5 +1,5 @@
-October result:
-M1 (S&P ranker): -8.43% vs S&P -0.91%. Driver: CRL +0.7pp.
-M2 (small-cap clone): -6.55% vs band +1.48%.
-4 of 12 rows before judgment. Expectation: no edge after costs. Paper, not advice.
+November result:
+M1 (S&P ranker): -9.41% vs S&P -3.02%. Driver: PANW +0.5pp.
+M2 (small-cap clone): -6.61% vs band -1.28%.
+5 of 12 rows before judgment. Expectation: no edge after costs. Paper, not advice.
 https://evandras.github.io/null-ledger/
