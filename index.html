@@ -162,6 +162,9 @@
   .chip-t { display:inline-block; border:1px solid var(--border);
             border-radius:6px; padding:1px 7px; margin-right:4px;
             background:var(--page); font-variant-numeric:tabular-nums; }
+  section.secondary .card { background:var(--surface); }
+  .tag { font:600 11px/1 var(--sans,system-ui); letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); border:1px solid var(--grid); padding:4px 7px; border-radius:2px; vertical-align:middle; margin:0 4px; }
 </style>
 <!--nl:head--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=6f6dcf90"><script>var t="light";try{t=localStorage.getItem("nl-theme")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)</script><!--/nl:head--></head>
 <body><!--nl:top--><div class="nl-top"><div class="in"><a class="nl-brand" href="index.html"><span>&#8709;</span>The Null Ledger</a><nav class="nl-links" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="updates.html">Updates</a><a href="paper/account.html">Account</a><a href="paper/dashboard.html">Performance</a><a href="how.html">How it works</a><a href="research_overview.html">Research</a><a href="SCSES.html">Documents</a></nav><button class="nl-theme" id="nl-theme" type="button" aria-label="Toggle dark mode">&#9790;</button></div></div><!--/nl:top-->
@@ -214,24 +217,23 @@ decide, not streaks — so nothing here is a strategy to follow.</div>
   </div>
 </section>
 
-<section id="model2">
-  <h2>Model 2: the same machine, aimed at small-caps (“SMALL/clone”)</h2>
-  <p>I cloned the identical machinery, zero re-tuning, into the small-cap
-  band (dollar-volume ranks 1001–2000), where market folklore says the edges
-  hide. It was one of 18 strategies I pre-registered and tested in a gated
-  campaign: hypotheses frozen before any result existed, a build sample
-  (2009–2018) gated by 2,000 cost-bearing placebo portfolios, and a confirm
-  sample (2019–2026) that could be touched <b>exactly once, ever</b>.</p>
-  <p>It was the campaign's sole build-sample survivor (+1.1%/yr,
-  placebo-calibrated p&nbsp;=&nbsp;0.0135). Then the one-shot confirm test
-  rejected it on every registered prong. The chart shows the sealed confirm
-  window plus the live forward months, split by the divider.</p>
+<section id="model2" class="secondary">
+  <h2>Model 2 <span class="tag">secondary</span>: a small-cap replication</h2>
+  <p>To check whether Model 1's machinery works where edges are supposed to
+  hide, I copied it unchanged into small-cap stocks and pre-registered it,
+  with 17 other strategies, in a gated test: rules frozen first, and a
+  2019&ndash;2026 confirm sample that could be used <b>exactly once</b>. It
+  passed the first stage (+1.1%/yr) and then failed the one-shot confirm on
+  every registered measure. I keep tracking it forward on paper so a losing
+  model can't be quietly dropped.</p>
   <div class="card">
     <div class="verdict" id="cl-tiles"></div>
-    <div class="legend" id="cl-legend"></div>
-    <div class="chartwrap" id="cl-chart"></div>
-    <p class="fineprint" id="cl-note"></p>
-    <details><summary>Monthly table (89 confirm months + forward)</summary><div id="cl-table"></div></details>
+    <details id="cl-more"><summary>Show the chart and monthly table</summary>
+      <div class="legend" id="cl-legend"></div>
+      <div class="chartwrap" id="cl-chart"></div>
+      <p class="fineprint" id="cl-note"></p>
+      <div id="cl-table"></div>
+    </details>
   </div>
 </section>
 
@@ -388,6 +390,7 @@ wrote site/data.json  sha256=b78b30c09d09236d</pre>
 (async function () {
   // theme toggle
   window.addEventListener("nl-theme", () => draw());
+  document.getElementById("cl-more").addEventListener("toggle", e => { if (e.target.open) draw(); });
 
   let D;
   try { D = await (await fetch("data.json", {cache: "no-store"})).json(); }
@@ -592,15 +595,14 @@ wrote site/data.json  sha256=b78b30c09d09236d</pre>
     // ----- Model 2 -----
     const c = D.clone, r = c.result;
     const allM = c.confirm_months.concat(c.forward_months);
+    const fw = c.forward_months, fwCum = fw.reduce((g,x)=>g*(1+x.net),1)-1,
+          fwB = fw.reduce((g,x)=>g*(1+x.bench),1)-1;
     tiles(document.getElementById("cl-tiles"), [
-      { k:"build sample", v:fmtPct(r.build_alpha_ann,1)+"/yr", d:`survivor of 18 · p = ${r.build_empirical_p}` },
-      { k:"confirm alpha", v:fmtPct(r.alpha_ann,1)+"/yr", c:cls(r.alpha_ann),
-        d:`${r.n_months} sealed months · 95% CI ${fmtPct(r.ci95_ann[0],1)} to ${fmtPct(r.ci95_ann[1],1)}` },
-      { k:"confirm p", v:r.empirical_p.toFixed(4), c:"neg",
-        d:`gate ≤ ${r.p_gate} · ${r.n_draws.toLocaleString()} placebos (escalated from ${r.p_at_2000.toFixed(4)} at 2,000)` },
-      { k:"haircut alpha", v:fmtPct(r.haircut_alpha_ann,1)+"/yr", c:cls(r.haircut_alpha_ann),
-        d:"stress rerun at deliberately worse costs — had to be > 0" },
-      { k:"verdict", v: r.accepted ? "ACCEPTED" : "REJECTED", c: r.accepted ? "pos":"neg", d:"final — no retry, ever" },
+      { k:"forward months", v:fw.length, d:"live paper record since Aug 2026" },
+      { k:"forward return", v:fmtPct(fwCum), c:cls(fwCum), d:"cumulative, net of costs" },
+      { k:"vs small-cap band", v:fmtPct(fwCum-fwB), c:cls(fwCum-fwB), d:`band ${fmtPct(fwB)} over the same months` },
+      { k:"confirm test", v: r.accepted ? "PASSED" : "FAILED", c: r.accepted ? "pos":"neg",
+        d:`alpha ${fmtPct(r.alpha_ann,1)}/yr · p = ${r.empirical_p.toFixed(3)} (needed ≤ ${r.p_gate})` },
     ]);
     document.getElementById("cl-legend").innerHTML =
       `<span><span class="chip" style="background:${css('--s1')}"></span>SMALL/clone (net)</span>` +
