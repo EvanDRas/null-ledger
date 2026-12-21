@@ -3,8 +3,7 @@
 (function () {
   var r = document.documentElement, b = document.getElementById("nl-theme");
   function cur() {
-    return r.getAttribute("data-theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    return r.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
   function label() { if (b) { var d = cur() === "dark"; b.textContent = d ? "\u2600" : "\u263E";
     b.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); } }
