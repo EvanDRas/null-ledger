@@ -523,9 +523,9 @@ wrote site/data.json  sha256=b78b30c09d09236d</pre>
     const cumP = k ? sp.cum_port[k-1] - 1 : 0, cumS = k ? sp.cum_spy[k-1] - 1 : 0;
     tiles(document.getElementById("sp-tiles"), [
       { k:"live months", v:k, d:"scored on the paper ledger" },
-      { k:"ranker (cum.)", v:fmtPct(cumP), c:cls(cumP), d:"net of 15bps/side costs" },
-      { k:"S&P 500 (cum.)", v:fmtPct(cumS), c:cls(cumS), d:"SPY, same months" },
-      { k:"excess", v:fmtPct(cumP-cumS), c:cls(cumP-cumS), d:"the number that matters" },
+      { k:"Ranker, cumulative", v:fmtPct(cumP), c:cls(cumP), d:"net of 15bps/side costs" },
+      { k:"S&P 500, cumulative", v:fmtPct(cumS), c:cls(cumS), d:"SPY, same months" },
+      { k:"Excess return", v:fmtPct(cumP-cumS), c:cls(cumP-cumS), d:"the number that matters" },
       { k:"registered expectation", v:"≈ 0", d:"alpha −0.4%/yr, t = −0.15 on complete data" },
     ]);
     const blk = document.getElementById("sp-chartblock");
