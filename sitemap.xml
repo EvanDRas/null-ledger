@@ -6,5 +6,6 @@
   <url><loc>https://evandras.github.io/null-ledger/SCSES.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://evandras.github.io/null-ledger/paper/dashboard.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://evandras.github.io/null-ledger/paper/account.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://evandras.github.io/null-ledger/paper/tear_sheet.pdf</loc><changefreq>daily</changefreq><priority>0.5</priority></url>
   <url><loc>https://evandras.github.io/null-ledger/research_overview.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
 </urlset>

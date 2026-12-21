@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Systematic US Equity Strategy</title>
+<title>Model 1 documents — The Null Ledger</title>
 <style>
  :root{--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;
        --surface:#fcfcfb;--plane:#f9f9f7;--accent:#2a78d6;
@@ -28,9 +28,9 @@
  code{background:#f1f0ec;padding:2px 7px;border-radius:5px;font-size:13px}
  li{margin:7px 0}
  footer{color:var(--muted);font-size:12.5px;margin-top:36px;line-height:1.6}
-</style></head><body><div class="wrap">
+</style><!--nl:head--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=28223165"><script>try{var t=localStorage.getItem("nl-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><!--/nl:head--></head><body class="nl-model"><!--nl:top--><div class="nl-top"><div class="in"><a class="nl-brand" href="index.html"><span>&#8709;</span>The Null Ledger</a><nav class="nl-links" aria-label="Site"><a href="index.html">Home</a><a href="updates.html">Updates</a><a href="paper/account.html">Account</a><a href="paper/dashboard.html">Performance</a><a href="how.html">How it works</a><a href="research_overview.html">Research</a><a href="SCSES.html" aria-current="page">Documents</a></nav><button class="nl-theme" id="nl-theme" type="button" aria-label="Toggle dark mode">&#9790;</button></div></div><!--/nl:top--><div class="wrap">
 <header>
- <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">&#9666; The Null Ledger</a> &middot; Systematic Cross-Sectional Equity Strategy</div>
+ <div class="brand">Model 1 &middot; the S&amp;P 500 ranker</div>
  <h1>Model 1 — document library</h1>
  <p class="sub">Every document behind the S&amp;P ranker, in one place: the research, the live records, and the operating docs. This is an inner page of <a href="index.html">The Null Ledger</a> — the front page has the summary and verdicts.</p>
 </header>
@@ -39,9 +39,10 @@
  <a class="card" href="research_overview.html"><b>Research Overview</b>
    <span>The full story: methodology, audited backtest, validation discipline, limitations. Start here to understand the project.</span></a>
  <a class="card" href="paper/dashboard.html"><b>Live Performance</b>
-   <span>Strategy vs the S&amp;P 500, month by month, from locked, append-only snapshots. Updates on the 1st.</span></a>
+   <span>Strategy vs the S&amp;P 500, month by month, from locked, append-only snapshots. Updates after each month ends.</span></a>
  <a class="card" href="paper/account.html"><b>Paper Account</b>
    <span>Positions, P&amp;L, and the complete order blotter. Refreshes every market close.</span></a>
+ <a class="card" href="paper/tear_sheet.pdf"><b>Tear Sheet (PDF)</b> <span>One-page fund-style fact sheet: returns, risk, factor exposures and holdings. Rebuilt daily.</span></a>
  <a class="card" href="paper/latest_buy_list.txt"><b>Current Buy List</b>
    <span>Holdings with weights, dollars, and share counts.</span></a>
  <a class="card" href="paper/ledger.csv"><b>Official Ledger</b>
@@ -73,26 +74,9 @@
 
 <h2>What runs automatically</h2>
 <div class="box">
- <li><b>1st of each month, 3:15 PM CT</b> — full cycle: price refresh, model
- retrain, rebalance orders, snapshot lock, prior month scored to the ledger.</li>
- <li><b>Weekdays, 3:20 PM CT</b> — account page re-marked at the day's close.</li>
- <li>If the PC is off at the scheduled time, the run fires at next power-on.
- Nothing requires manual action.</li>
-</div>
-
-<h2>Manual commands</h2>
-<div class="box">
- From a Command Prompt in this folder:<br><br>
- <li><code>python paper_broker.py</code> — refresh the account with live prices</li>
- <li><code>python buy_list.py</code> — print the current buy list (<code>python buy_list.py 25000</code> for other account sizes)</li>
- <li><code>run_monthly.bat</code> — force a full monthly cycle (idempotent; safe)</li>
-</div>
-
-<h2>Health</h2>
-<div class="box warn">
- If <b>paper\ATTENTION_NEEDED.txt</b> exists, a scheduled step failed — read the
- newest error in <code>paper\run_log.txt</code>; the usual fix is
- <code>python -m pip install -U yfinance</code>. No file = healthy.
+ <li><b>Every trading day, 3:20 PM CT</b>: the account is re-marked at the close and the daily chart, risk numbers, factor analysis and tear sheet are rebuilt.</li>
+ <li><b>Every trading day, 4:30 PM CT</b>: the site is rebuilt and published if anything changed.</li>
+ <li><b>Monthly</b>: on the first trading day after a month ends, the model retrains on schedule, locks the new picks, places the rebalance orders and scores the finished month in the ledger. This is decided from the data, not the calendar, so a weekend or holiday can't skip a month.</li>
 </div>
 
 <h2>Operating rules</h2>
@@ -112,4 +96,4 @@ reported on earlier, less complete data was traced to residual survivorship
 bias and eliminated when delisted-security coverage reached 89%. The live
 paper record continues and now tests this null result. Paper trading; no real
 capital at risk.</footer>
-</div></body></html>
+</div><!--nl:tail--><footer class="nl-foot">The Null Ledger &middot; a public paper-trading record of two stock-picking models that tested to a null result. Educational project; nothing here is investment advice. <a href="index.html">Front page</a> &middot; <a href="updates.html">Monthly updates</a> &middot; <a href="feed.xml">RSS</a></footer><script src="assets/site.js?v=7b737b94"></script><!--/nl:tail--></body></html>

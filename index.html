@@ -163,11 +163,10 @@
             border-radius:6px; padding:1px 7px; margin-right:4px;
             background:var(--page); font-variant-numeric:tabular-nums; }
 </style>
-</head>
-<body>
+<!--nl:head--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=28223165"><script>try{var t=localStorage.getItem("nl-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><!--/nl:head--></head>
+<body><!--nl:top--><div class="nl-top"><div class="in"><a class="nl-brand" href="index.html"><span>&#8709;</span>The Null Ledger</a><nav class="nl-links" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="updates.html">Updates</a><a href="paper/account.html">Account</a><a href="paper/dashboard.html">Performance</a><a href="how.html">How it works</a><a href="research_overview.html">Research</a><a href="SCSES.html">Documents</a></nav><button class="nl-theme" id="nl-theme" type="button" aria-label="Toggle dark mode">&#9790;</button></div></div><!--/nl:top-->
 <main>
 <header class="site" style="position:relative">
-  <button class="themebtn" id="themebtn" aria-label="toggle theme">dark/light</button>
   <h1><span style="color:var(--s1)">∅</span> The Null Ledger</h1>
   <p class="sub">I built two stock-picking models, then tested them as hard
   as I knew how: rules frozen in advance, dead companies included, real
@@ -180,14 +179,6 @@
     <b>2,000</b> placebos per test · <b>3</b> independent audits ·
     <b>0</b> edges survived · live since July 2026</p>
 </header>
-
-<nav class="nav">
-  <a href="updates.html">Monthly updates</a>
-  <a href="how.html">How it all works</a>
-  <a href="paper/dashboard.html">Live dashboard</a>
-  <a href="paper/account.html">Paper account</a>
-  <a href="research_overview.html">Research deep-dive</a>
-</nav>
 
 <div class="banner"><b>What to expect: nothing.</b> Neither model is supposed
 to beat its benchmark after trading costs. That's my own published, audited
@@ -396,14 +387,7 @@ wrote site/data.json  sha256=b78b30c09d09236d</pre>
 <script>
 (async function () {
   // theme toggle
-  const btn = document.getElementById("themebtn");
-  btn.onclick = () => {
-    const r = document.documentElement;
-    const cur = r.getAttribute("data-theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    r.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-    draw();  // re-render charts with the other mode's series steps
-  };
+  window.addEventListener("nl-theme", () => draw());
 
   let D;
   try { D = await (await fetch("data.json", {cache: "no-store"})).json(); }
@@ -722,5 +706,5 @@ wrote site/data.json  sha256=b78b30c09d09236d</pre>
   draw();
 })();
 </script>
-</body>
+<!--nl:tail--><script src="assets/site.js?v=7b737b94"></script><!--/nl:tail--></body>
 </html>
